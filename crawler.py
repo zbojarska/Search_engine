@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 from urllib.parse import urldefrag, urljoin
 from whoosh.index import create_in
 from whoosh.fields import *
+import string
 
 # where to start crawling
 # root = "http://info.cern.ch/hypertext/WWW/TheProject.html"
@@ -51,17 +52,31 @@ while agenda:
 schema = Schema(title=TEXT(stored=True), content=TEXT)
 
 # Create an index in the directory indexdr (the directory must already exist!)
-ix = create_in("indexdir", schema)
-writer = ix.writer()
+'''ix = create_in("indexdir", schema)
+writer = ix.writer()'''
 
 # now we need a loop that will go through link_list and add the content of each page to the index
 # go through th elink list, take an entry, create a dictionary entry for every word (ord as the key),
 # keep adding the keys to the dictionary, until the end of link list.
 
+index = {}
+
+for link in link_list:
+    # get the first link and parse it for words
+    for word in soup.get_text(separator=" ").split():
+        word = word.lower().strip(string.punctuation) # we make the words lowercase to acoid duplicates with highercase; we also strip punctuation from the words to avoid duplicates with punctuation
+        if word not in index: # add the word to the index with the link as the value if the word's not already in the index
+            index[word] = [link]
+        elif link not in index[word]: # check if the link is already in the list of links for that word, if not, add it
+            index[word].append(link)
+
+
+print(index["studierende"]) # debug:print the list of links for the word "studierende"
+
 
 
 # now let's add some texts (=documents)
-writer.add_document(title=u"First document", content=u"This is the first document we've added!")
+'''writer.add_document(title=u"First document", content=u"This is the first document we've added!")
 writer.add_document(title=u"Second document", content=u"The second one is even more interesting!")
 writer.add_document(title=u"Songtext", content=u"Music was my first love and it will be the last")
 
@@ -77,4 +92,9 @@ with ix.searcher() as searcher:
 
     # print all results
     for r in results:
-        print(r)
+        print(r)'''
+
+
+
+'''NOTES FOR LATER:
+we can add how many times a word appears in the page and do some relevance tricks with it'''
