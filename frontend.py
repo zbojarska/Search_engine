@@ -17,7 +17,7 @@ def search_results():
     if len(results) == 0:
         resp = render_template('not_found.html', query=query)
     else:
-        resp = render_template('/home/maria/code/study/Search_engine/templates/not_found.html', query=query, results=results)
+        resp = render_template('search_results.html', query=query, results=results)
     return resp
 
 @app.route("/task")

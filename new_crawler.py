@@ -15,6 +15,7 @@ from tqdm.auto import tqdm
 root = "https://en.wikipedia.org/wiki"
 agenda = [root] # what to crawl next
 
+link_set = set()
 link_list = []
 
 while agenda:
@@ -37,9 +38,12 @@ while agenda:
         # Get the absolute URL of the link, and remove any fragment (the part after #)
         target, _ = urldefrag(urljoin(r.url, link["href"]))
         if (target == root or target.startswith(root + "/")):
-            if target not in link_list:
-                link_list.append(target)
 
+          # made a set for speeding up the process
+            if target not in link_set:
+                link_set.add(target)
+
+    link_list = list(link_set)
     # debug info:
     print("LINK LIST LENGTH: ", len(link_list))
 
