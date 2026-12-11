@@ -7,11 +7,14 @@
         <h1>Search results</h1>
          <p><a href="http://127.0.0.1:5000/">Back to search</a></p>
         <p>Query: <b>{{query}}</b></p>
-        <ul>
+       <ul>
           {% for result in results %}
-            <li><p><a href="{{result}}">{{result}}</a></p></li>
+            <li>
+              <a href="{{ result.url }}">{{ result.title }}</a>
+                <p>{{ result.matched }}</p>
+            </li>
           {% endfor %}
-</ul>
+       </ul>
         <p><a href="http://127.0.0.1:5000/">Search something else</a></p>
         <a href="http://127.0.0.1:5000/task">the task</a>
     </body>

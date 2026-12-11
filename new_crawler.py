@@ -11,8 +11,8 @@ import string
 from tqdm.auto import tqdm
 
 # where to start crawling
-# root = "https://www.uni-osnabrueck.de/universitaet"
-root = "https://en.wikipedia.org/wiki"
+root = "https://www.uni-osnabrueck.de/universitaet"
+#root = "https://en.wikipedia.org/wiki"
 agenda = [root] # what to crawl next
 
 link_set = set()
@@ -49,7 +49,7 @@ while agenda:
 
 # Here, the structure of index entries is defined. You can add more fields with metadata, computed values etc.,
 # and use them for searching and ranking.
-schema = Schema(title=TEXT(stored=True), url=ID(stored=True), content=TEXT)
+schema = Schema(title=TEXT(stored=True), url=ID(stored=True), content=TEXT(stored=True))
 
 # Create an index in the directory indexdr (the directory must already exist!)
 ix = create_in("indexdir", schema)
@@ -60,7 +60,9 @@ for link in tqdm(link_list):
     if r.status_code != 200:
         continue
     soup = BeautifulSoup(r.text, "html.parser")
-    writer.add_document(title=soup.title.text, url=link, content=soup.body.text)
+    main = soup.find("main") or soup.body
+    content = main.get_text(" ", strip=True)
+    writer.add_document(title=soup.title.text, url=link, content=content)
 
 # write the index to the disk
 writer.commit()
