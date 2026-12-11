@@ -8,7 +8,7 @@
         <p>{{query}}</p>
         <ul>
           {% for result in results %}
-            <li><p>{{result}}</p></li>
+            <li><p><a href="{{result}}">{{result}}</a></p></li>
           {% endfor %}
 </ul>
         <p><a href="http://127.0.0.1:5000/">Back to search</a></p>
