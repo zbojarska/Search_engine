@@ -4,10 +4,6 @@ from whoosh.qparser import QueryParser
 
 app = Flask(__name__)
 
-lastrev = "none"
-
-results = []
-
 @app.route("/")
 def start():
     return render_template('start.html')
@@ -18,13 +14,17 @@ def search_results():
     # global results
     query = request.args['query']
     results = search(query)
-    resp = render_template('search_results.html', query=query, results=results)
+    if len(results) == 0:
+        resp = render_template('not_found.html', query=query)
+    else:
+        resp = render_template('/home/maria/code/study/Search_engine/templates/not_found.html', query=query, results=results)
     return resp
 
 @app.route("/task")
 def task():
     return render_template('task.html')
 
+lastrev = "none"
 
 def search(text):
     ix = index.open_dir("indexdir")
