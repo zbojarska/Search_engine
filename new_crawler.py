@@ -1,22 +1,16 @@
-# simple test web page: http://info.cern.ch/hypertext/WWW/TheProject.html
-# web page to crawl: https://www.kietzmannlab.uni-osnabrueck.de/
-
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urldefrag, urljoin
 from whoosh.index import create_in
 
 from whoosh.fields import *
-import string
 from tqdm.auto import tqdm
 
 # where to start crawling
 root = "https://www.uni-osnabrueck.de/en/studying"
-#root = "https://en.wikipedia.org/wiki"
 agenda = [root] # what to crawl next
 
 link_set = set()
-link_list = []
 
 while agenda:
     url = agenda.pop()
@@ -39,10 +33,10 @@ while agenda:
         target, _ = urldefrag(urljoin(r.url, link["href"]))
         if (target == root or target.startswith(root + "/")):
 
-          # made a set for speeding up the process
-            if target not in link_set:
-                link_set.add(target)
+            # we don't need to check for duplicates, because we are using a set instead of a list (and therefore speeding up the process, yay!)
+            link_set.add(target)
 
+    # change to list for easier access
     link_list = list(link_set)
     # debug info:
     print("LINK LIST LENGTH: ", len(link_list))
@@ -55,7 +49,7 @@ schema = Schema(title=TEXT(stored=True), url=ID(stored=True), content=TEXT(store
 ix = create_in("indexdir", schema)
 writer = ix.writer()
 
-for link in tqdm(link_list):
+for link in tqdm(link_list): # progress bar for the crawling process
     r = requests.get(link, headers={"User-Agent": "AIWebPageCheck/1.0"})
     if r.status_code != 200:
         continue
