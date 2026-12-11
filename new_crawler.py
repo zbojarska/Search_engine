@@ -11,7 +11,7 @@ import string
 from tqdm.auto import tqdm
 
 # where to start crawling
-root = "https://www.uni-osnabrueck.de/universitaet"
+root = "https://www.uni-osnabrueck.de/en/studying"
 #root = "https://en.wikipedia.org/wiki"
 agenda = [root] # what to crawl next
 

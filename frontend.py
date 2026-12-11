@@ -36,7 +36,7 @@ def search(text):
     with ix.searcher() as searcher:
         query = QueryParser("content", ix.schema).parse(text)
         results = searcher.search(query, terms=True, limit=None)
-        results.fragmenter = highlight.ContextFragmenter(surround=80, charlimit=None)
+        results.fragmenter = highlight.ContextFragmenter(surround=50, charlimit=None)
 
         for hit in results:
             print("Запрос:", query)
