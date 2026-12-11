@@ -32,7 +32,6 @@ while agenda:
     # Parse the page and find all links
     soup = BeautifulSoup(r.content, "html.parser")
     for link in soup.select("a[href]"):
-        # print("link found: ", link["href"])
 
         # Get the absolute URL of the link, and remove any fragment (the part after #)
         target, _ = urldefrag(urljoin(r.url, link["href"]))
@@ -45,7 +44,7 @@ while agenda:
 
 # Here, the structure of index entries is defined. You can add more fields with metadata, computed values etc.,
 # and use them for searching and ranking.
-schema = Schema(title=TEXT(stored=True), content=TEXT)
+schema = Schema(title=TEXT(stored=True), url=ID(stored=True), content=TEXT)
 
 # Create an index in the directory indexdr (the directory must already exist!)
 ix = create_in("indexdir", schema)
@@ -56,7 +55,7 @@ for link in tqdm(link_list):
     if r.status_code != 200:
         continue
     soup = BeautifulSoup(r.text, "html.parser")
-    writer.add_document(title=soup.title.text, content=soup.body.text)
+    writer.add_document(title=soup.title.text, url=link, content=soup.body.text)
 
 # write the index to the disk
 writer.commit()

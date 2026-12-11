@@ -32,7 +32,7 @@ def search(text):
     with ix.searcher() as searcher:
         query = QueryParser("content", ix.schema).parse(text)
         results = searcher.search(query)
-        hits = [dict(hit) for hit in results]
+        hits = [hit["url"] for hit in results]
     return hits
 
 
