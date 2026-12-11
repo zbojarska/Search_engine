@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <main>
+    <header>
+      <h1>Task 2: Build a search engine</h1>
+        <h2><a href="http://127.0.0.1:5000"> Back to search</a></h2>
+      <p class="period"><strong>Project period</strong><br>
+        <time datetime="2026-11-20T12:00">20 November 2026, 12:00</time> –
+        <time datetime="2026-12-11T18:00">11 December 2026, 18:00</time>
+      </p>
+    </header>
+
+    <section>
+      <h2>Project requirements</h2>
+      <p>Build a search engine with all four components:</p>
+      <ol>
+        <li><strong>Crawler.</strong> This must be a standalone program that runs independently from search.</li>
+        <li><strong>Index</strong></li>
+        <li><strong>Query parser and search algorithm</strong></li>
+        <li><strong>User frontend</strong></li>
+      </ol>
+      <p>Demonstrate your search engine by crawling one website and making its content available through a web frontend with a simple search form. You can make the results available on the provided demo server.</p>
+      <p>Submit the code with a README file explaining all steps.</p>
+    </section>
+
+    <section>
+      <h2>Grading criteria</h2>
+      <table>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Points</th></tr></thead>
+        <tbody>
+          <tr><td>Cover all requirements in the project description.</td><td>7 / 7</td></tr>
+          <tr><td>Document the solution with code comments and a README file.</td><td>1 / 1</td></tr>
+          <tr><td>Include two creative ideas: one search engine extra and one UI improvement, such as a design or usability enhancement.</td><td>2 / 2</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Suggested order of building</h2>
+      <h3>Week 1 · Build the crawler and in-memory index</h3>
+      <ol>
+        <li>Create a working environment on your computers.</li>
+        <li>Create a Project 2 repository on GitLab, GitHub or another platform. Make sure all group members can access it.</li>
+        <li>Add a <code>.gitignore</code> and a <code>requirements.txt</code> file. Include <code>requests</code> and <code>beautifulsoup4</code> in the requirements.</li>
+        <li>Create <code>crawler.py</code>. Starting from one URL, follow links to fetch and parse every HTML page reachable directly or indirectly on the same server. Skip links to other servers and process only HTML responses.</li>
+        <li>Test the crawler with a simple website, such as <a href="https://info.cern.ch/hypertext/WWW/TheProject.html">CERN’s World Wide Web project page</a>.</li>
+        <li>Build an in-memory index from the HTML text. A straightforward approach is a dictionary in which each word maps to a list of URLs of pages containing that word.</li>
+        <li>Add a <code>search</code> function that takes a list of words and uses the index to return links to every page containing <strong>all</strong> the words in the list.</li>
+        <li>Test the functionality.</li>
+      </ol>
+      <p>Don’t worry if you don’t get that far! Use the forum and the Friday session to ask questions, report problems and discuss obstacles.</p>
+
+      <h3>Week 2 · Connect Whoosh and Flask</h3>
+      <ol>
+        <li>Replace the simple index with one built using <a href="https://whoosh.readthedocs.io/en/latest/intro.html">the Whoosh library</a>.</li>
+        <li>Build a Flask app with two URLs:
+          <ul>
+            <li><strong>GET the home URL:</strong> show a search form.</li>
+            <li><strong>GET the search URL with parameter <code>q</code>:</strong> search the index for <code>q</code> and display the matching URLs as clickable links.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>Week 3 · Improve the results</h3>
+      <ul>
+        <li>Add more information to the index.</li>
+        <li>Include a title and teaser text in each search result.</li>
+        <li><strong>Optional:</strong> install your search engine on the provided demo server.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>What to hand in</h2>
+      <ol>
+        <li><strong>Source code and README.</strong> Provide a public GitHub URL, invite <code>tthelen</code> to your private repository, or upload a ZIP file for this Vips task.</li>
+        <li><strong>Who did what?</strong> If you didn’t contribute equally, describe who did what in at most two short sentences per contributor.</li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

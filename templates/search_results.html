@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ReverseApp</title>
+    </head>
+    <body>
+        <h1>Searched</h1>
+        <p>{{query}}</p>
+        <ul>
+          {% for result in results %}
+            <li><p>{{result}}</p></li>
+          {% endfor %}
+</ul>
+        <p><a href="http://127.0.0.1:5000/">Back to search</a></p>
+        <a href="http://127.0.0.1:5000/task">the task</a>
+    </body>
+</html>

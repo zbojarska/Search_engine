@@ -1,0 +1,40 @@
+from flask import Flask, request, render_template
+from whoosh import index
+from whoosh.qparser import QueryParser
+
+app = Flask(__name__)
+
+lastrev = "none"
+
+results = []
+
+@app.route("/")
+def start():
+    return render_template('start.html')
+
+
+@app.route("/search_results")
+def search_results():
+    # global results
+    query = request.args['query']
+    results = search(query)
+    resp = render_template('search_results.html', query=query, results=results)
+    return resp
+
+@app.route("/task")
+def task():
+    return render_template('task.html')
+
+
+def search(text):
+    ix = index.open_dir("indexdir")
+    # Retrieving data
+    with ix.searcher() as searcher:
+        query = QueryParser("content", ix.schema).parse(text)
+        results = searcher.search(query)
+        hits = [dict(hit) for hit in results]
+    return hits
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
